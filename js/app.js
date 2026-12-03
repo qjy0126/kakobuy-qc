@@ -139,7 +139,7 @@
     if (state.mode === "video" && p.video) {
       img.classList.add("hidden");
       video.classList.remove("hidden");
-      video.src = `/${p.video}`;
+      video.src = `${p.video}`;
       nav.classList.add("hidden");
       thumbs.innerHTML = "";
     } else {
@@ -148,7 +148,7 @@
       img.classList.remove("hidden");
       const images = p.images || [];
       const src = images[state.photoIndex] || p.cover || "";
-      img.src = src ? `/${src}` : "";
+      img.src = src ? `${src}` : "";
       nav.classList.toggle("hidden", images.length < 2);
       thumbs.innerHTML = images
         .map(
@@ -173,13 +173,13 @@
   async function loadProducts() {
     let data = null;
     try {
-      const res = await fetch("/api/products");
+      const res = await fetch("./api/products");
       if (res.ok) data = await res.json();
     } catch (_) {
       /* static hosting has no API */
     }
     if (!data || !data.ok) {
-      const res = await fetch("/data/products.json");
+      const res = await fetch("./data/products.json");
       data = await res.json();
     }
     state.products = data.products || [];
